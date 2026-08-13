@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a001a, #0d001a, #2a002a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: #ffffff;
+        }
+
+        /* Floating Heart Balloons Container */
+        .balloon-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -80px;
+            font-size: 28px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Card Setup */
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 105, 180, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px 25px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.3);
+            z-index: 10;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        h2 {
+            color: #ffd700;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #ffe6f2;
+            margin-bottom: 25px;
+        }
+
+        /* Input Field */
+        input[type="text"] {
+            width: 90%;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: 2px solid #ff69b4;
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
+        }
+
+        input[type="text"]::placeholder {
+            color: #cca3b8;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 13px;
+            display: none;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Moving Heart Balloons -->
+    <div class="balloon-container" id="balloon-container"></div>
+
+    <div class="card">
+        
+        <!-- PAGE 1: Name Verification -->
+        <div class="page active" id="page1">
+            <h1>Special Birthday Wish 💖</h1>
+            <p>Please enter your name to unlock your surprise!</p>
+            <input type="text" id="nameInput" placeholder="Enter your name...">
+            <div class="error-msg" id="errorMsg">Please enter correct name! (Hint: Doshab Fatima)</div>
+            <button class="btn" onclick="checkName()">Unlock Surprise ✨</button>
+        </div>
+
+        <!-- PAGE 2: Happy Birthday Wish -->
+        <div class="page" id="page2">
+            <h2>Happy Birthday Bestie! 🎉</h2>
+            <h1 id="displayName" style="color: #ffd700; margin-bottom: 15px;">Doshab Fatima 💕</h1>
+            <p>May your special day bring you endless joy, love, and sweet memories. You deserve all the happiness in the world! ✨</p>
+            <button class="btn" onclick="nextPage(3)">Next Wish 🎁</button>
+        </div>
+
+        <!-- PAGE 3: Warm Birthday Message -->
+        <div class="page" id="page3">
+            <h2>Bestie Forever 💖</h2>
+            <p>Having a best friend like you makes life so much brighter and happier! Keep shining and spreading happiness everywhere you go. ✨🌸</p>
+            <button class="btn" onclick="nextPage(4)">Final Message ❤️</button>
+        </div>
+
+        <!-- PAGE 4: Love Message -->
+        <div class="page" id="page4">
+            <h1 style="font-size: 28px; color: #ff1493; margin-bottom: 20px;">I Love You Bestie! 💖</h1>
+            <p>Thank you for being such an amazing friend! Stay blessed, stay safe, and have the happiest birthday ever! 💕✨</p>
+            <button class="btn" onclick="nextPage(1)">Replay Wish 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Check Correct Name
+        function checkName() {
+            const inputName = document.getElementById('nameInput').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (inputName.includes("doshab") || inputName.includes("fatima")) {
+                errorMsg.style.display = "none";
+                nextPage(2);
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // Page Navigation
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        // Generate Heart Shape Balloons
+        const balloonContainer = document.getElementById('balloon-container');
+        const heartIcons = ['🎈', '💖', '💕', '💗', '❤️', '🎈'];
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            balloon.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            
+            balloon.style.left = Math.random() * 100 + 'vw';
+            
+            const size = Math.random() * 15 + 20; // 20px - 35px
+            balloon.style.fontSize = size + 'px';
+            
+            const duration = Math.random() * 3 + 4; // 4s - 7s
+            balloon.style.animationDuration = duration + 's';
+
+            balloonContainer.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createBalloon, 350);
+    </script>
+</body>
+</html>
+
